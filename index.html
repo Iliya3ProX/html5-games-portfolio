@@ -3,94 +3,308 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HTML5 Games Portfolio — Playable Demos</title>
+<title>Игры — Портфолио</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --surface-hover: #1d212b;
+    --border: #262b36;
+    --border-hover: #3a4254;
+    --text: #f3f5f8;
+    --muted: #8e98ab;
+    --accent: #ffffff;
+  }
+
   body {
     min-height: 100vh;
-    background: radial-gradient(circle at 50% 10%, #152554, #070b18 70%);
-    color: #fff;
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    padding: 28px 16px 44px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 980px; margin: 0 auto; }
-  h1 {
-    font-size: clamp(24px, 4vw, 36px);
-    font-weight: 900;
-    text-align: center;
-    margin-bottom: 6px;
-    background: linear-gradient(90deg, #38ef7d, #00e5ff, #ff5cc8);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
   }
-  .sub { text-align: center; color: #9eb8e6; font-size: 14px; margin-bottom: 24px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .brand h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .brand span {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+
+  .lang-btn.active {
+    background: #2b3140;
+    color: var(--text);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
   .card {
-    display: flex; flex-direction: column; gap: 10px;
-    background: rgba(14, 22, 48, 0.9);
-    border: 2px solid rgba(255, 255, 255, 0.16);
-    border-radius: 18px; padding: 16px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
   }
-  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .tag {
-    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-    background: rgba(56, 239, 125, 0.16); color: #7dffb3; border: 1px solid rgba(56, 239, 125, 0.35);
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
   }
-  .sz { font-size: 11px; color: #8da9db; font-weight: 700; }
-  .title { font-size: 19px; font-weight: 900; }
-  .desc { font-size: 13px; color: #b5c8eb; line-height: 1.45; flex: 1; }
-  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  a.btn {
-    text-align: center; text-decoration: none; font-weight: 900; font-size: 12px;
-    padding: 9px 10px; border-radius: 10px; color: #fff; letter-spacing: 0.4px;
+
+  .thumb-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #0b0d12;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
   }
-  .btn-ru { background: linear-gradient(90deg, #16b850, #00b4d8); }
-  .btn-en { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28); }
+
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover .thumb-wrap img {
+    transform: scale(1.03);
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px 18px;
+    flex: 1;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .genre {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .card-foot {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .card-foot .arrow {
+    color: var(--muted);
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+
+  .card:hover .card-foot .arrow {
+    transform: translateX(3px);
+    color: var(--text);
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 580px) {
+    .container { padding: 20px 16px 40px; }
+    .grid { grid-template-columns: 1fr; gap: 16px; }
+    .brand span { display: none; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>HTML5 GAMES PORTFOLIO</h1>
-  <div class="sub">6 lightweight playable HTML5 builds (RU + EN, Desktop + Mobile, zero external dependencies, ready for SDK integration)</div>
-  <div class="grid">
-    <div class="card">
-      <div class="top"><span class="tag">Action / Roguelike</span><span class="sz">128 KB</span></div>
-      <div class="title">Neon Survivors / Неон-Выживач</div>
-      <div class="desc">Top-down arena survivor with waves, bosses, upgrade cards, meta-progression, WASD + virtual joystick.</div>
-      <div class="btns"><a class="btn btn-ru" href="./neon_survivors/?lang=ru">PLAY RU</a><a class="btn btn-en" href="./neon_survivors/?lang=en">PLAY EN</a></div>
-    </div>
-    <div class="card">
-      <div class="top"><span class="tag">Physics Merge</span><span class="sz">136 KB</span></div>
-      <div class="title">Neon Merge / Неон-Мерж</div>
-      <div class="desc">Suika-style physics drop & merge of 10 neon tiers with combos and 3 rewarded boosters.</div>
-      <div class="btns"><a class="btn btn-ru" href="./neon_merge/?lang=ru">PLAY RU</a><a class="btn btn-en" href="./neon_merge/?lang=en">PLAY EN</a></div>
-    </div>
-    <div class="card">
-      <div class="top"><span class="tag">Inspection Sim</span><span class="sz">60 KB</span></div>
-      <div class="title">Parcel Inspector / Инспектор посылок</div>
-      <div class="desc">Papers-Please-style parcel checkpoint: scales, stamps, X-ray contraband scanner, shifts & upgrades.</div>
-      <div class="btns"><a class="btn btn-ru" href="./parcel_inspector/?lang=ru">PLAY RU</a><a class="btn btn-en" href="./parcel_inspector/?lang=en">PLAY EN</a></div>
-    </div>
-    <div class="card">
-      <div class="top"><span class="tag">Alchemy / Craft</span><span class="sz">205 KB</span></div>
-      <div class="title">Pocket Alchemy / Карманная алхимия</div>
-      <div class="desc">68 elements, 98 verified recipes in a glowing cauldron, client orders and lab upgrades.</div>
-      <div class="btns"><a class="btn btn-ru" href="./pocket_alchemy/?lang=ru">PLAY RU</a><a class="btn btn-en" href="./pocket_alchemy/?lang=en">PLAY EN</a></div>
-    </div>
-    <div class="card">
-      <div class="top"><span class="tag">Logic Puzzle</span><span class="sz">96 KB</span></div>
-      <div class="title">Circuit Pulse / Неоновая электросхема</div>
-      <div class="desc">120 deterministic grid levels (4x4 to 7x7) + Daily Challenge: close the neon circuit with zero leaks.</div>
-      <div class="btns"><a class="btn btn-ru" href="./circuit_pulse/?lang=ru">PLAY RU</a><a class="btn btn-en" href="./circuit_pulse/?lang=en">PLAY EN</a></div>
-    </div>
-    <div class="card">
-      <div class="top"><span class="tag">Arcade Clicker</span><span class="sz">409 KB</span></div>
-      <div class="title">67 — Neon Clicker / Неоновый кликер</div>
-      <div class="desc">Fast neon spinner clicker with combo overdrive, boss fights, trip/glitch effects and upgrades.</div>
-      <div class="btns"><a class="btn btn-ru" href="./neon_clicker/?lang=ru">PLAY RU</a><a class="btn btn-en" href="./neon_clicker/?lang=en">PLAY EN</a></div>
-    </div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1 id="page-title">Игры</h1>
+        <span id="page-count">6 проектов</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="ru" type="button">RU</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+      </div>
+    </header>
+
+    <main class="grid" id="games-grid"></main>
   </div>
-</div>
+
+<script>
+  const GAMES = [
+    {
+      slug: 'neon_survivors',
+      thumb: './thumbs/neon_survivors.jpg',
+      ru: { title: 'Неон-Выживач', genre: 'Экшен', desc: 'Арена с волнами врагов, боссами, выбором улучшений и прокачкой между забегами.' },
+      en: { title: 'Neon Survivors', genre: 'Action', desc: 'Top-down arena survivor with enemy waves, bosses, upgrade cards and meta-progression.' }
+    },
+    {
+      slug: 'neon_merge',
+      thumb: './thumbs/neon_merge.jpg',
+      ru: { title: 'Неон-Мерж', genre: 'Головоломка', desc: 'Физический сброс и слияние неоновых сфер: собирай комбо и добирайся до верхних уровней.' },
+      en: { title: 'Neon Merge', genre: 'Puzzle', desc: 'Physics-based drop and merge game with 10 neon tiers, chain combos and boosters.' }
+    },
+    {
+      slug: 'parcel_inspector',
+      thumb: './thumbs/parcel_inspector.jpg',
+      ru: { title: 'Инспектор посылок', genre: 'Симулятор', desc: 'Проверяй вес, штампы и содержимое посылок через рентген на конвейере КПП.' },
+      en: { title: 'Parcel Inspector', genre: 'Simulation', desc: 'Check parcel weight, stamps and X-ray scans on the conveyor to catch contraband.' }
+    },
+    {
+      slug: 'pocket_alchemy',
+      thumb: './thumbs/pocket_alchemy.jpg',
+      ru: { title: 'Карманная алхимия', genre: 'Крафт', desc: 'Смешивай 68 элементов в котле, открывай 98 рецептов и выполняй заказы посетителей.' },
+      en: { title: 'Pocket Alchemy', genre: 'Crafting', desc: 'Combine 68 elements in a cauldron to unlock 98 recipes and fulfill customer orders.' }
+    },
+    {
+      slug: 'circuit_pulse',
+      thumb: './thumbs/circuit_pulse.jpg',
+      ru: { title: 'Неоновая электросхема', genre: 'Логика', desc: '120 уровней и ежедневный челлендж: поверни элементы и замкни цепь без утечек.' },
+      en: { title: 'Circuit Pulse', genre: 'Logic', desc: '120 handcrafted grid levels plus a daily challenge to complete the neon circuit.' }
+    },
+    {
+      slug: 'neon_clicker',
+      thumb: './thumbs/neon_clicker.jpg',
+      ru: { title: '67 — Неоновый кликер', genre: 'Аркада', desc: 'Быстрый кликер с разгоном комбо, битвами с боссами и визуальными эффектами.' },
+      en: { title: '67 — Neon Clicker', genre: 'Arcade', desc: 'Fast-paced clicker with combo overdrive, boss fights and visual effects.' }
+    }
+  ];
+
+  const UI = {
+    ru: { pageTitle: 'Игры', count: '6 проектов', play: 'Играть', docTitle: 'Игры — Портфолио' },
+    en: { pageTitle: 'Games', count: '6 titles', play: 'Play', docTitle: 'Games — Portfolio' }
+  };
+
+  let curLang = (new URLSearchParams(location.search).get('lang') || (navigator.language || 'ru').slice(0, 2)).toLowerCase() === 'en' ? 'en' : 'ru';
+
+  function render() {
+    document.documentElement.lang = curLang;
+    document.title = UI[curLang].docTitle;
+    document.getElementById('page-title').textContent = UI[curLang].pageTitle;
+    document.getElementById('page-count').textContent = UI[curLang].count;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === curLang));
+
+    const grid = document.getElementById('games-grid');
+    grid.innerHTML = GAMES.map(g => {
+      const info = g[curLang];
+      return `
+        <a class="card" href="./${g.slug}/?lang=${curLang}">
+          <div class="thumb-wrap">
+            <img src="${g.thumb}" alt="${info.title}" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <div class="card-title">${info.title}</div>
+              <span class="genre">${info.genre}</span>
+            </div>
+            <p class="card-desc">${info.desc}</p>
+            <div class="card-foot">
+              <span>${UI[curLang].play}</span>
+              <span class="arrow">&rarr;</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      curLang = btn.dataset.lang;
+      render();
+    });
+  });
+
+  render();
+</script>
 </body>
 </html>
