@@ -8,13 +8,13 @@
   <script src="../sdk.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-theme="tower">
   <div id="app" class="app-shell">
     <!-- Top Header -->
     <header class="topbar">
       <div class="brand-cluster">
         <div class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="28" height="28">
+          <svg viewBox="0 0 36 36" width="26" height="26">
             <defs>
               <linearGradient id="brandPot" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#ffd166"/>
@@ -25,7 +25,7 @@
                 <stop offset="100%" stop-color="#22c55e"/>
               </linearGradient>
             </defs>
-            <circle cx="18" cy="21" r="11" fill="#2b213a" stroke="url(#brandPot)" stroke-width="2.2"/>
+            <circle cx="18" cy="21" r="11" fill="#231936" stroke="url(#brandPot)" stroke-width="2.2"/>
             <ellipse cx="18" cy="13.5" rx="9" ry="3.2" fill="url(#brandGlow)"/>
             <rect x="10" y="10.5" width="16" height="3" rx="1.5" fill="url(#brandPot)"/>
             <circle cx="15" cy="7.5" r="2" fill="#7fffe9"/>
@@ -34,15 +34,16 @@
         </div>
         <div class="brand-text">
           <h1 id="game-title" class="game-title">Карманная алхимия</h1>
-          <div class="progress-pill" id="progress-pill" title="Открытия">
+          <div class="progress-row">
             <span class="progress-bar-bg"><span id="progress-bar-fill" class="progress-bar-fill"></span></span>
-            <span id="progress-text" class="progress-text">4 / 68</span>
+            <span id="progress-text" class="progress-text">4 / 664</span>
+            <span id="meme-progress-pill" class="meme-pill" title="Мемы">😂 <span id="meme-count-text">0</span></span>
           </div>
         </div>
       </div>
 
       <div class="stats-cluster">
-        <div class="gold-pill" id="gold-pill">
+        <div class="gold-pill" id="gold-pill" title="Монеты">
           <svg class="coin-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <circle cx="12" cy="12" r="10" fill="#f5b82e" stroke="#fff0a6" stroke-width="1.8"/>
             <circle cx="12" cy="12" r="6.5" fill="#d98a00"/>
@@ -52,7 +53,7 @@
         </div>
 
         <button id="btn-almanac" class="icon-btn" type="button" aria-label="Альманах">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
             <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" fill="#7c5cbf" stroke="#e9d8fd" stroke-width="1.7" stroke-linejoin="round"/>
             <path d="M6.5 17.5H19" stroke="#e9d8fd" stroke-width="1.5"/>
             <path d="M11.5 7.5l1 2.2 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3 1-2.2Z" fill="#ffd166"/>
@@ -60,20 +61,20 @@
           <span class="btn-label" data-i18n="almanac">Альманах</span>
         </button>
 
-        <button id="btn-upgrades" class="icon-btn" type="button" aria-label="Улучшения">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <button id="btn-shop" class="icon-btn shop-btn" type="button" aria-label="Лавка">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
             <path d="M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9-4.3-4.2 5.9-.9L12 3Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.6" stroke-linejoin="round"/>
           </svg>
-          <span class="btn-label" data-i18n="upgrades">Лавка</span>
-          <span id="upgrade-dot" class="notify-dot hidden"></span>
+          <span class="btn-label" data-i18n="shop">Лавка</span>
+          <span id="shop-dot" class="notify-dot hidden"></span>
         </button>
 
         <button id="btn-sound" class="icon-btn icon-only" type="button" aria-label="Звук">
-          <svg id="sound-icon-on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <svg id="sound-icon-on" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
             <path d="M4 9.5h4.2L13 5.5v13l-4.8-4H4v-5Z" fill="#e2e8f0"/>
             <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#5ef2d6" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          <svg id="sound-icon-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <svg id="sound-icon-off" class="hidden" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
             <path d="M4 9.5h4.2L13 5.5v13l-4.8-4H4v-5Z" fill="#94a3b8"/>
             <path d="M16 9l5 6M21 9l-5 6" stroke="#f87171" stroke-width="2" stroke-linecap="round"/>
           </svg>
@@ -83,20 +84,20 @@
 
     <!-- Main Workspace -->
     <main class="workspace">
-      <!-- Left / Center Stage: Customer Order + Cauldron -->
+      <!-- Left / Top Stage: Customer Order + Cauldron -->
       <section class="alchemy-stage">
         <!-- Customer Order Bar -->
         <div class="order-card" id="order-card">
-          <div class="customer-avatar" id="customer-avatar" aria-hidden="true"></div>
+          <div class="customer-avatar" id="customer-avatar" aria-hidden="true">🧙</div>
           <div class="order-info">
             <div class="order-header-row">
               <span id="order-customer-name" class="order-customer-name">Чародей</span>
               <span id="order-streak" class="order-streak hidden">x2</span>
             </div>
             <div class="order-request-row">
-              <span class="order-label" data-i18n="orderPrompt">Нужно:</span>
+              <span class="order-label" data-i18n="orderPrompt">Заказ:</span>
               <span id="order-target-chip" class="order-target-chip">
-                <span id="order-target-icon" class="mini-icon"></span>
+                <span id="order-target-icon" class="mini-emoji">♨️</span>
                 <span id="order-target-name">Пар</span>
               </span>
             </div>
@@ -109,7 +110,7 @@
               </svg>
               <span id="order-reward-value">+35</span>
             </div>
-            <button id="btn-skip-order" class="skip-order-btn" type="button" data-i18n="newOrder" title="Другой заказ">Сменить</button>
+            <button id="btn-skip-order" class="skip-order-btn" type="button" data-i18n="newOrder">Сменить</button>
           </div>
         </div>
 
@@ -124,13 +125,13 @@
         <div class="cauldron-area" id="cauldron-dropzone">
           <canvas id="cauldron-canvas" class="cauldron-canvas"></canvas>
 
-          <!-- Floating Discovery / Feedback Toast inside stage -->
+          <!-- Floating Discovery / Feedback Card inside stage -->
           <div id="stage-toast" class="stage-toast hidden" aria-live="polite">
-            <div id="stage-toast-icon" class="stage-toast-icon"></div>
+            <div id="stage-toast-icon" class="stage-toast-icon">♨️</div>
             <div class="stage-toast-copy">
               <div id="stage-toast-badge" class="stage-toast-badge">ОТКРЫТО!</div>
               <div id="stage-toast-title" class="stage-toast-title">Пар</div>
-              <div id="stage-toast-sub" class="stage-toast-sub">+25 золота</div>
+              <div id="stage-toast-sub" class="stage-toast-sub">+18 монет</div>
             </div>
           </div>
 
@@ -149,19 +150,21 @@
         <!-- Action Controls Bar -->
         <div class="stage-actions">
           <button id="btn-clear" class="action-btn secondary-btn" type="button">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
               <path d="M5 12a7 7 0 1 1 2 5M5 17v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <span data-i18n="clear">Очистить</span>
           </button>
 
-          <button id="btn-hint-ad" class="action-btn ad-hint-btn" type="button">
-            <span class="ad-badge" data-i18n="adBadge">Реклама</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M10 9l5 3-5 3V9Z" fill="currentColor"/>
-            </svg>
-            <span data-i18n="hintBtn">Подсказка</span>
+          <button id="btn-quick-hint" class="action-btn hint-coin-btn" type="button">
+            <span aria-hidden="true">✨</span>
+            <span data-i18n="quickHint">Подсказка</span>
+            <span class="cost-chip">35</span>
+          </button>
+
+          <button id="btn-ad-coins" class="action-btn ad-hint-btn" type="button">
+            <span class="ad-badge" data-i18n="adBadge">РЕКЛАМА</span>
+            <span data-i18n="adCoinsBtn">+80 монет</span>
           </button>
         </div>
       </section>
@@ -169,13 +172,32 @@
       <!-- Right / Bottom Panel: Element Palette -->
       <section class="palette-panel" aria-label="Элементы">
         <div class="palette-header">
+          <div class="palette-tools-row">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input id="palette-search" class="palette-search" type="search" autocomplete="off" spellcheck="false" placeholder="Поиск элементов...">
+              <button id="btn-clear-search" class="search-clear-btn hidden" type="button" aria-label="Очистить поиск">&times;</button>
+            </div>
+            <button id="btn-compass-toggle" class="compass-pill hidden" type="button" title="Компас новинок">
+              <span class="compass-dot"></span>
+              <span data-i18n="compassShort">Компас</span>
+            </button>
+          </div>
+
           <div class="filter-tabs" id="palette-filters" role="tablist">
             <button class="filter-tab active" type="button" data-cat="all" data-i18n="catAll">Все</button>
+            <button class="filter-tab cat-tab-meme" type="button" data-cat="meme" data-i18n="catMeme">😂 Мемы</button>
             <button class="filter-tab" type="button" data-cat="base" data-i18n="catBase">Стихии</button>
             <button class="filter-tab" type="button" data-cat="nature" data-i18n="catNature">Природа</button>
-            <button class="filter-tab" type="button" data-cat="craft" data-i18n="catCraft">Ремесло</button>
-            <button class="filter-tab" type="button" data-cat="potion" data-i18n="catPotion">Зелья</button>
-            <button class="filter-tab" type="button" data-cat="legend" data-i18n="catLegend">Легенды</button>
+            <button class="filter-tab" type="button" data-cat="life" data-i18n="catLife">Жизнь</button>
+            <button class="filter-tab" type="button" data-cat="food" data-i18n="catFood">Еда</button>
+            <button class="filter-tab" type="button" data-cat="tech" data-i18n="catTech">Техника</button>
+            <button class="filter-tab" type="button" data-cat="magic" data-i18n="catMagic">Магия</button>
+            <button class="filter-tab" type="button" data-cat="space" data-i18n="catSpace">Космос</button>
+            <button class="filter-tab" type="button" data-cat="society" data-i18n="catSociety">Мир</button>
           </div>
         </div>
         <div id="elements-grid" class="elements-grid" tabindex="0"></div>
@@ -192,7 +214,7 @@
       <div class="modal-head">
         <div>
           <h2 id="almanac-title" data-i18n="almanacTitle">Альманах алхимика</h2>
-          <p id="almanac-subtitle" class="modal-sub">Открыто 4 из 68</p>
+          <p id="almanac-subtitle" class="modal-sub">Открыто 4 из 664</p>
         </div>
         <button class="modal-close" type="button" data-close-modal="modal-almanac" aria-label="Закрыть">&times;</button>
       </div>
@@ -200,25 +222,43 @@
         <button class="modal-tab active" type="button" data-filter="all" data-i18n="tabAll">Все</button>
         <button class="modal-tab" type="button" data-filter="discovered" data-i18n="tabDiscovered">Открытые</button>
         <button class="modal-tab" type="button" data-filter="locked" data-i18n="tabLocked">Неоткрытые</button>
+        <button class="modal-tab" type="button" data-filter="meme" data-i18n="tabMemes">😂 Мемы</button>
       </div>
       <div id="almanac-list" class="almanac-list"></div>
     </div>
   </div>
 
-  <!-- Upgrades Shop Modal -->
-  <div id="modal-upgrades" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="upgrades-title">
-    <div class="modal-card modal-compact">
+  <!-- Shop / Lab Modal (3 Tabs: Hints, Style, Upgrades) -->
+  <div id="modal-shop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+    <div class="modal-card modal-shop-card">
       <div class="modal-head">
         <div>
-          <h2 id="upgrades-title" data-i18n="upgradesTitle">Лавка улучшений</h2>
-          <p id="upgrades-subtitle" class="modal-sub">Усильте котёл и доход</p>
+          <h2 id="shop-title" data-i18n="shopTitle">Лавка алхимика</h2>
+          <p id="shop-subtitle" class="modal-sub">Подсказки, облики котла и улучшения</p>
         </div>
-        <button class="modal-close" type="button" data-close-modal="modal-upgrades" aria-label="Закрыть">&times;</button>
+        <div class="modal-head-right">
+          <div class="gold-pill gold-pill-sm">
+            <svg class="coin-svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="#f5b82e" stroke="#fff0a6" stroke-width="1.8"/>
+              <path d="M12 7 L14.8 12 L12 17 L9.2 12 Z" fill="#b45309"/>
+            </svg>
+            <span id="shop-gold-value">0</span>
+          </div>
+          <button class="modal-close" type="button" data-close-modal="modal-shop" aria-label="Закрыть">&times;</button>
+        </div>
       </div>
-      <div id="upgrades-list" class="upgrades-list"></div>
+
+      <div class="modal-tabs" id="shop-tabs">
+        <button class="modal-tab active" type="button" data-tab="hints" data-i18n="shopTabHints">💡 Подсказки</button>
+        <button class="modal-tab" type="button" data-tab="style" data-i18n="shopTabStyle">🎨 Оформление</button>
+        <button class="modal-tab" type="button" data-tab="upgrades" data-i18n="shopTabUpgrades">⚡ Улучшения</button>
+      </div>
+
+      <div id="shop-body" class="shop-body"></div>
     </div>
   </div>
 
+  <script src="recipes.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
