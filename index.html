@@ -264,7 +264,36 @@
     en: { pageTitle: 'Games', count: '6 titles', play: 'Play', docTitle: 'Games — Portfolio' }
   };
 
-  let curLang = (new URLSearchParams(location.search).get('lang') || (navigator.language || 'ru').slice(0, 2)).toLowerCase() === 'en' ? 'en' : 'ru';
+  const urlParams = new URLSearchParams(location.search);
+  const detectedPlatform = (() => {
+    const p = (urlParams.get('platform') || '').toLowerCase();
+    if (p === 'vk' || urlParams.has('vk_app_id') || urlParams.has('vk_user_id')) return 'vk';
+    if (p === 'tg' || p === 'telegram' || (location.hash || '').includes('tgWebAppData') || urlParams.has('tgWebAppStartParam')) return 'tg';
+    return '';
+  })();
+
+  if (detectedPlatform === 'tg') {
+    const s = document.createElement('script');
+    s.src = 'https://telegram.org/js/telegram-web-app.js';
+    s.onload = () => {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        tg.setHeaderColor?.('#0f1115');
+        tg.setBackgroundColor?.('#0f1115');
+        tg.BackButton?.hide();
+      }
+    };
+    document.head.appendChild(s);
+  } else if (detectedPlatform === 'vk') {
+    const s = document.createElement('script');
+    s.src = 'https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js';
+    s.onload = () => { window.vkBridge?.send('VKWebAppInit').catch(() => {}); };
+    document.head.appendChild(s);
+  }
+
+  let curLang = (urlParams.get('lang') || urlParams.get('vk_language') || (navigator.language || 'ru').slice(0, 2)).toLowerCase() === 'en' ? 'en' : 'ru';
 
   function render() {
     document.documentElement.lang = curLang;
@@ -273,11 +302,12 @@
     document.getElementById('page-count').textContent = UI[curLang].count;
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === curLang));
 
+    const platformQuery = detectedPlatform ? `&platform=${detectedPlatform}` : '';
     const grid = document.getElementById('games-grid');
     grid.innerHTML = GAMES.map(g => {
       const info = g[curLang];
       return `
-        <a class="card" href="./${g.slug}/?lang=${curLang}">
+        <a class="card" href="./${g.slug}/?lang=${curLang}${platformQuery}">
           <div class="thumb-wrap">
             <img src="${g.thumb}" alt="${info.title}" loading="lazy">
           </div>
