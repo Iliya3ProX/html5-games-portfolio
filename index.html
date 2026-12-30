@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML5 Games Portfolio — Playable Demos</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 10%, #152554, #070b18 70%);
+    color: #fff;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    padding: 28px 16px 44px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 6px;
+    background: linear-gradient(90deg, #38ef7d, #00e5ff, #ff5cc8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub { text-align: center; color: #9eb8e6; font-size: 14px; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card {
+    display: flex; flex-direction: column; gap: 10px;
+    background: rgba(14, 22, 48, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px; padding: 16px;
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .tag {
+    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: rgba(56, 239, 125, 0.16); color: #7dffb3; border: 1px solid rgba(56, 239, 125, 0.35);
+  }
+  .sz { font-size: 11px; color: #8da9db; font-weight: 700; }
+  .title { font-size: 19px; font-weight: 900; }
+  .desc { font-size: 13px; color: #b5c8eb; line-height: 1.45; flex: 1; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  a.btn {
+    text-align: center; text-decoration: none; font-weight: 900; font-size: 12px;
+    padding: 9px 10px; border-radius: 10px; color: #fff; letter-spacing: 0.4px;
+  }
+  .btn-ru { background: linear-gradient(90deg, #16b850, #00b4d8); }
+  .btn-en { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>HTML5 GAMES PORTFOLIO</h1>
+  <div class="sub">6 lightweight playable HTML5 builds (RU + EN, Desktop + Mobile, zero external dependencies, ready for SDK integration)</div>
+  <div class="grid">
+    <div class="card">
+      <div class="top"><span class="tag">Action / Roguelike</span><span class="sz">128 KB</span></div>
+      <div class="title">Neon Survivors / Неон-Выживач</div>
+      <div class="desc">Top-down arena survivor with waves, bosses, upgrade cards, meta-progression, WASD + virtual joystick.</div>
+      <div class="btns"><a class="btn btn-ru" href="./neon_survivors/?lang=ru">PLAY RU</a><a class="btn btn-en" href="./neon_survivors/?lang=en">PLAY EN</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><span class="tag">Physics Merge</span><span class="sz">136 KB</span></div>
+      <div class="title">Neon Merge / Неон-Мерж</div>
+      <div class="desc">Suika-style physics drop & merge of 10 neon tiers with combos and 3 rewarded boosters.</div>
+      <div class="btns"><a class="btn btn-ru" href="./neon_merge/?lang=ru">PLAY RU</a><a class="btn btn-en" href="./neon_merge/?lang=en">PLAY EN</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><span class="tag">Inspection Sim</span><span class="sz">60 KB</span></div>
+      <div class="title">Parcel Inspector / Инспектор посылок</div>
+      <div class="desc">Papers-Please-style parcel checkpoint: scales, stamps, X-ray contraband scanner, shifts & upgrades.</div>
+      <div class="btns"><a class="btn btn-ru" href="./parcel_inspector/?lang=ru">PLAY RU</a><a class="btn btn-en" href="./parcel_inspector/?lang=en">PLAY EN</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><span class="tag">Alchemy / Craft</span><span class="sz">205 KB</span></div>
+      <div class="title">Pocket Alchemy / Карманная алхимия</div>
+      <div class="desc">68 elements, 98 verified recipes in a glowing cauldron, client orders and lab upgrades.</div>
+      <div class="btns"><a class="btn btn-ru" href="./pocket_alchemy/?lang=ru">PLAY RU</a><a class="btn btn-en" href="./pocket_alchemy/?lang=en">PLAY EN</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><span class="tag">Logic Puzzle</span><span class="sz">96 KB</span></div>
+      <div class="title">Circuit Pulse / Неоновая электросхема</div>
+      <div class="desc">120 deterministic grid levels (4x4 to 7x7) + Daily Challenge: close the neon circuit with zero leaks.</div>
+      <div class="btns"><a class="btn btn-ru" href="./circuit_pulse/?lang=ru">PLAY RU</a><a class="btn btn-en" href="./circuit_pulse/?lang=en">PLAY EN</a></div>
+    </div>
+    <div class="card">
+      <div class="top"><span class="tag">Arcade Clicker</span><span class="sz">409 KB</span></div>
+      <div class="title">67 — Neon Clicker / Неоновый кликер</div>
+      <div class="desc">Fast neon spinner clicker with combo overdrive, boss fights, trip/glitch effects and upgrades.</div>
+      <div class="btns"><a class="btn btn-ru" href="./neon_clicker/?lang=ru">PLAY RU</a><a class="btn btn-en" href="./neon_clicker/?lang=en">PLAY EN</a></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Неон-Мерж</title>
+  <link rel="icon" type="image/png" href="media/icon.png">
+  <script src="../sdk.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Left Panel (Desktop & Landscape) / Top Bar (Portrait) -->
+    <aside class="hud-panel hud-left">
+      <div class="brand-block">
+        <div class="brand-title" id="ui-title">НЕОН-МЕРЖ</div>
+      </div>
+
+      <div class="scores-row">
+        <div class="stat-card">
+          <div class="stat-label" id="ui-score-label">СЧЁТ</div>
+          <div class="stat-value" id="ui-score">0</div>
+        </div>
+        <div class="stat-card stat-best">
+          <div class="stat-label" id="ui-best-label">РЕКОРД</div>
+          <div class="stat-value" id="ui-best">0</div>
+        </div>
+      </div>
+
+      <div class="next-card">
+        <div class="stat-label" id="ui-next-label">ДАЛЕЕ</div>
+        <div class="next-preview-wrap">
+          <canvas id="next-canvas" width="72" height="72" aria-label="Next orb"></canvas>
+        </div>
+      </div>
+
+      <div class="evolution-card">
+        <div class="stat-label" id="ui-evo-label">ЭВОЛЮЦИЯ</div>
+        <canvas id="evo-canvas" width="200" height="44" aria-label="Orb tiers"></canvas>
+      </div>
+
+      <!-- Portrait-only compact action buttons -->
+      <div class="portrait-actions">
+        <button id="btn-sound-m" class="icon-btn" type="button" aria-label="Sound">
+          <svg viewBox="0 0 24 24" class="ico ico-sound-on"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg viewBox="0 0 24 24" class="ico ico-sound-off hidden"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button id="btn-restart-m" class="icon-btn" type="button" aria-label="Restart">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center Game Stage -->
+    <main class="stage-wrap" id="stage-wrap">
+      <div class="canvas-shell" id="canvas-shell">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Combo / Danger floating HUD badges inside stage -->
+        <div id="danger-badge" class="danger-badge hidden">
+          <span class="danger-dot"></span>
+          <span id="danger-text">3.0</span>
+        </div>
+
+        <!-- Start Overlay -->
+        <div id="start-overlay" class="overlay">
+          <div class="modal-card start-card">
+            <div class="modal-glow-orb"></div>
+            <h1 class="modal-title" id="ui-start-title">НЕОН-МЕРЖ</h1>
+            <p class="modal-sub" id="ui-start-sub">Соединяй неоновые сферы до Сверхновой!</p>
+            <button id="btn-play" class="btn-primary" type="button">ИГРАТЬ</button>
+          </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="pause-overlay" class="overlay hidden">
+          <div class="modal-card">
+            <h2 class="modal-title" id="ui-pause-title">ПАУЗА</h2>
+            <button id="btn-resume" class="btn-primary" type="button">ПРОДОЛЖИТЬ</button>
+          </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="gameover-overlay" class="overlay hidden">
+          <div class="modal-card">
+            <h2 class="modal-title gameover-title" id="ui-go-title">ИГРА ОКОНЧЕНА</h2>
+            <div class="go-stats">
+              <div class="go-stat">
+                <span class="go-label" id="ui-go-score-label">СЧЁТ</span>
+                <span class="go-val" id="ui-go-score">0</span>
+              </div>
+              <div class="go-stat">
+                <span class="go-label" id="ui-go-best-label">РЕКОРД</span>
+                <span class="go-val go-best" id="ui-go-best">0</span>
+              </div>
+            </div>
+            <button id="btn-second-chance" class="btn-reward btn-second-chance" type="button">
+              <span class="btn-reward-main">
+                <svg viewBox="0 0 24 24" class="ico-sm"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span id="ui-second-chance-text">Второй шанс</span>
+              </span>
+              <span class="ad-pill" id="ui-ad-badge-3">Реклама</span>
+            </button>
+            <button id="btn-go-restart" class="btn-primary" type="button">ЗАНОВО</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Panel (Desktop & Landscape) / Bottom Bar (Portrait) -->
+    <aside class="hud-panel hud-right">
+      <div class="boosters-block">
+        <div class="section-label" id="ui-boosters-label">УСИЛЕНИЯ</div>
+        <div class="boosters-list">
+          <button id="btn-shake" class="btn-reward booster-btn" type="button">
+            <span class="btn-reward-main">
+              <svg viewBox="0 0 24 24" class="ico-sm"><path d="M2 12h3l2-6 4 12 3-8 2 4h6"/></svg>
+              <span id="ui-shake-text">Встряхнуть</span>
+            </span>
+            <span class="ad-pill" id="ui-ad-badge-1">Реклама</span>
+          </button>
+
+          <button id="btn-zap" class="btn-reward booster-btn" type="button">
+            <span class="btn-reward-main">
+              <svg viewBox="0 0 24 24" class="ico-sm"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span id="ui-zap-text">Разряд</span>
+            </span>
+            <span class="ad-pill" id="ui-ad-badge-2">Реклама</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-block">
+        <button id="btn-sound" class="ctrl-btn" type="button">
+          <svg viewBox="0 0 24 24" class="ico ico-sound-on"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg viewBox="0 0 24 24" class="ico ico-sound-off hidden"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <span id="ui-sound-text">Звук</span>
+        </button>
+        <button id="btn-pause" class="ctrl-btn" type="button">
+          <svg viewBox="0 0 24 24" class="ico"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <span id="ui-pause-btn-text">Пауза</span>
+        </button>
+        <button id="btn-restart" class="ctrl-btn" type="button">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span id="ui-restart-text">Заново</span>
+        </button>
+      </div>
+
+      <div class="hint-card" id="ui-hint">Двигай и отпускай, чтобы бросить сферу</div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

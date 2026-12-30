@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Инспектор посылок — Parcel Inspector</title>
+  <link rel="icon" type="image/png" href="media/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="../sdk.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-group hud-left">
+        <div class="pill pill-day" id="hudDay">День 1</div>
+        <div class="pill pill-quota" id="hudQuota">0 / 10</div>
+        <div class="pill pill-streak hidden" id="hudStreak">x2</div>
+      </div>
+
+      <div class="timer-wrap" aria-label="Timer">
+        <div class="timer-bar-bg">
+          <div class="timer-bar-fill" id="timerFill"></div>
+        </div>
+        <span class="timer-text" id="hudTimer">55s</span>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="pill pill-money" id="hudMoney">0 ₽</div>
+        <button class="icon-btn" id="btnSound" type="button" aria-label="Sound">🔊</button>
+        <button class="icon-btn" id="btnPause" type="button" aria-label="Pause">⏸</button>
+      </div>
+    </header>
+
+    <!-- Active Daily Rules Bar -->
+    <section class="rules-bar" id="rulesBar" aria-label="Inspection Rules"></section>
+
+    <!-- Main Desk Workspace -->
+    <main class="workspace">
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="deskCanvas"></canvas>
+        <div class="feedback-toast hidden" id="feedbackToast"></div>
+        <div class="hint-banner hidden" id="hintBanner"></div>
+      </div>
+
+      <!-- Telemetry & Side Panel -->
+      <aside class="telemetry-panel" id="telemetryPanel">
+        <div class="tele-card" id="cardScale">
+          <div class="tele-label" data-i18n="scaleLabel">ВЕСЫ</div>
+          <div class="tele-value mono" id="valScale">0.0 kg</div>
+          <div class="tele-sub" id="valDeclared">Декл: 0.0 kg</div>
+        </div>
+        <div class="tele-card" id="cardZone">
+          <div class="tele-label" data-i18n="zoneLabel">ЗОНА / ШТАМП</div>
+          <div class="tele-value mono" id="valZone">A-1</div>
+          <div class="tele-sub mono" id="valStamp">05.2026</div>
+        </div>
+        <div class="tele-card" id="cardXray">
+          <div class="tele-label" data-i18n="xrayLabel">РЕНТГЕН</div>
+          <div class="tele-value" id="valXray">—</div>
+          <div class="tele-sub" id="valFragile">—</div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Controls Dock (includes safe padding for sticky banner) -->
+    <footer class="controls-dock">
+      <button class="action-btn btn-reject" id="btnReject" type="button">
+        <span class="btn-icon">✕</span>
+        <span class="btn-text" data-i18n="reject">ОТКЛОНИТЬ</span>
+        <span class="btn-key">A / ←</span>
+      </button>
+
+      <div class="center-actions">
+        <button class="action-btn btn-xray" id="btnXray" type="button">
+          <span class="xray-progress" id="xrayProgress"></span>
+          <span class="btn-icon">◎</span>
+          <span class="btn-text" data-i18n="xray">РЕНТГЕН</span>
+          <span class="btn-key">SPACE</span>
+        </button>
+
+        <button class="action-btn btn-hint" id="btnHint" type="button">
+          <span class="ad-badge" data-i18n="adBadge">Реклама</span>
+          <span class="btn-text" data-i18n="hint">Подсказка</span>
+        </button>
+      </div>
+
+      <button class="action-btn btn-approve" id="btnApprove" type="button">
+        <span class="btn-icon">✓</span>
+        <span class="btn-text" data-i18n="approve">ОДОБРИТЬ</span>
+        <span class="btn-key">D / →</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Start Menu Modal -->
+  <div class="modal-backdrop" id="menuModal">
+    <div class="modal-card menu-card">
+      <div class="brand-badge" data-i18n="customsDept">ТАМОЖЕННЫЙ ПОСТ #4</div>
+      <h1 class="game-title" data-i18n="title">ИНСПЕКТОР ПОСЫЛОК</h1>
+      <p class="game-subtitle" data-i18n="subtitle">Проверяй вес, штампы и содержимое на рентгене. Пропускай честные посылки — отсеивай контрабанду!</p>
+
+      <div class="menu-stats">
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="currentDay">Текущая смена</span>
+          <strong class="stat-val" id="menuDayVal">1</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="balance">Баланс</span>
+          <strong class="stat-val money" id="menuMoneyVal">0 ₽</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label" data-i18n="endlessBest">Рекорд (Беск.)</span>
+          <strong class="stat-val" id="menuBestVal">0</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="primary-btn" id="btnStartCareer" type="button" data-i18n="startShift">Начать смену</button>
+        <div class="btn-row">
+          <button class="secondary-btn" id="btnStartEndless" type="button" data-i18n="endlessMode">Бесконечный режим</button>
+          <button class="secondary-btn" id="btnOpenShopMenu" type="button" data-i18n="upgrades">Улучшения</button>
+        </div>
+      </div>
+
+      <div class="controls-legend" data-i18n="controlsHint">Управление: A / ← Отклонить • Space Рентген • D / → Одобрить</div>
+    </div>
+  </div>
+
+  <!-- Shift Summary Modal -->
+  <div class="modal-backdrop hidden" id="summaryModal">
+    <div class="modal-card">
+      <div class="summary-header">
+        <div class="brand-badge" id="summaryBadge">СМЕНА ЗАВЕРШЕНА</div>
+        <h2 class="modal-title" id="summaryTitle">Отчёт за смену</h2>
+      </div>
+
+      <div class="summary-grid">
+        <div class="sum-row"><span data-i18n="processed">Проверено посылок</span><strong id="sumProcessed">0</strong></div>
+        <div class="sum-row"><span data-i18n="correct">Верных решений</span><strong class="text-ok" id="sumCorrect">0</strong></div>
+        <div class="sum-row"><span data-i18n="mistakes">Ошибок / штрафов</span><strong class="text-bad" id="sumMistakes">0</strong></div>
+        <div class="sum-row"><span data-i18n="accuracy">Точность</span><strong id="sumAccuracy">100%</strong></div>
+        <div class="sum-row sum-total"><span data-i18n="shiftEarned">Заработано за смену</span><strong class="money" id="sumEarned">0 ₽</strong></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="reward-btn" id="btnDoubleBonus" type="button">
+          <span class="ad-badge" data-i18n="adBadge">Реклама</span>
+          <span id="doubleBonusLabel">x2 Бонус (+0 ₽)</span>
+        </button>
+        <div class="btn-row">
+          <button class="secondary-btn" id="btnSummaryShop" type="button" data-i18n="upgrades">Улучшения</button>
+          <button class="primary-btn" id="btnNextShift" type="button" data-i18n="nextShift">Следующая смена</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upgrades Shop Modal -->
+  <div class="modal-backdrop hidden" id="shopModal">
+    <div class="modal-card shop-card">
+      <div class="shop-top">
+        <h2 class="modal-title" data-i18n="upgrades">Улучшения</h2>
+        <div class="pill pill-money" id="shopMoney">0 ₽</div>
+      </div>
+      <div class="shop-list" id="shopList"></div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="btnCloseShop" type="button" data-i18n="continueBtn">Продолжить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Modal -->
+  <div class="modal-backdrop hidden" id="pauseModal">
+    <div class="modal-card pause-card">
+      <h2 class="modal-title" data-i18n="paused">Пауза</h2>
+      <div class="modal-actions">
+        <button class="primary-btn" id="btnResume" type="button" data-i18n="resume">Продолжить</button>
+        <button class="secondary-btn" id="btnPauseMenu" type="button" data-i18n="mainMenu">Главное меню</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
